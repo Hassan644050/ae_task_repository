@@ -1,0 +1,76 @@
+name: ae_task_dbt
+version: "1.0.0"
+config-version: 2
+require-dbt-version: [">=1.12.0", "<1.13.0"]
+
+profile: ae_task_dbt
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+
+clean-targets:
+  - target
+  - dbt_packages
+
+vars:
+  # Single reference date for stale, overdue, and recent-follow-up logic.
+  # Default = last activity in the source data. Override per run:
+  #   dbt build --vars '{reporting_date: "2026-07-31"}'
+  # Set to null to use current_date at run time.
+  reporting_date: "2026-08-20"
+
+seeds:
+  ae_task_dbt:
+    +schema: raw
+    +quote_columns: false
+
+    src_crm_opportunities:
+      +column_types:
+        opportunity_id: varchar(20)
+        opportunity_name: varchar(255)
+        owner_id: varchar(20)
+        amount: numeric(18,2)
+        created_at: timestamp
+        is_test_record: boolean
+
+    src_crm_tasks:
+      +column_types:
+        task_id: varchar(20)
+        opportunity_id: varchar(20)
+        task_status: varchar(50)
+        created_at: timestamp
+        due_date: date
+        completed_at: timestamp
+
+    src_opportunity_stage_history:
+      +column_types:
+        stage_event_id: integer
+        opportunity_id: varchar(20)
+        stage_name: varchar(100)
+        changed_at: timestamp
+
+    src_sales_people:
+      +column_types:
+        employee_id: varchar(20)
+        employee_name: varchar(255)
+        role: varchar(100)
+        team_lead: varchar(255)
+        is_active: boolean
+
+models:
+  ae_task_dbt:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+    utilities:
+      +schema: utilities
+      +materialized: table

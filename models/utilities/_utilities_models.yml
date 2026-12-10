@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: metricflow_time_spine
+    description: >
+      Daily calendar from 2026-01-01 to 2026-12-31, used by MetricFlow to
+      aggregate metrics over time (day, week, month, quarter, year).
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        description: One calendar day.
+        granularity: day
+        data_tests:
+          - unique
+          - not_null

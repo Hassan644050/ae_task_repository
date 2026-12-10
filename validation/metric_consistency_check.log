@@ -1,0 +1,23 @@
+       scope                              metric    dashboard  semantic_layer  match
+       total     eligible_active_pipeline_amount 1.070000e+06    1.070000e+06   True
+       total               stale_pipeline_amount 7.390000e+05    7.390000e+05   True
+       total                 stale_pipeline_rate 6.906542e-01    6.906542e-01   True
+       total             stale_opportunity_count 6.000000e+00    6.000000e+00   True
+       total pipeline_requiring_follow_up_amount 8.490000e+05    8.490000e+05   True
+Casey Nguyen     eligible_active_pipeline_amount 1.690000e+05    1.690000e+05   True
+Casey Nguyen               stale_pipeline_amount 5.900000e+04    5.900000e+04   True
+Casey Nguyen                 stale_pipeline_rate 3.491124e-01    3.491124e-01   True
+Casey Nguyen             stale_opportunity_count 2.000000e+00    2.000000e+00   True
+Casey Nguyen pipeline_requiring_follow_up_amount 1.690000e+05    1.690000e+05   True
+Jordan Smith     eligible_active_pipeline_amount 4.430000e+05    4.430000e+05   True
+Jordan Smith               stale_pipeline_amount 3.450000e+05    3.450000e+05   True
+Jordan Smith                 stale_pipeline_rate 7.787810e-01    7.787810e-01   True
+Jordan Smith             stale_opportunity_count 2.000000e+00    2.000000e+00   True
+Jordan Smith pipeline_requiring_follow_up_amount 3.450000e+05    3.450000e+05   True
+  Morgan Lee     eligible_active_pipeline_amount 4.580000e+05    4.580000e+05   True
+  Morgan Lee               stale_pipeline_amount 3.350000e+05    3.350000e+05   True
+  Morgan Lee                 stale_pipeline_rate 7.314410e-01    7.314410e-01   True
+  Morgan Lee             stale_opportunity_count 2.000000e+00    2.000000e+00   True
+  Morgan Lee pipeline_requiring_follow_up_amount 3.350000e+05    3.350000e+05   True
+
+20 comparisons, 0 mismatches

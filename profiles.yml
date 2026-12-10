@@ -1,0 +1,33 @@
+# dbt connection profiles for the Sales Pipeline Follow-up project.
+# No secrets in this file: every credential is read from environment variables.
+# Load them before running dbt:  set -a && source .env && set +a
+
+ae_task_dbt:
+  target: dev
+  outputs:
+
+    # Neon PostgreSQL (development and validation).
+    # Use the direct host (without "-pooler"); the pooler's transaction mode can break dbt sessions.
+    dev:
+      type: postgres
+      host: "{{ env_var('NEON_HOST') }}"
+      port: 5432
+      user: "{{ env_var('NEON_USER') }}"
+      password: "{{ env_var('NEON_PASSWORD') }}"
+      dbname: "{{ env_var('NEON_DBNAME', 'sale_opportunity_v1') }}"
+      schema: analytics
+      sslmode: require
+      connect_timeout: 30  # Neon free tier auto-suspends; allow for cold start
+      threads: 4
+
+    # Amazon Redshift (target warehouse suggested by the company; not executed locally).
+    # Requires: pip install dbt-redshift. Run with: dbt build --target redshift
+    redshift:
+      type: redshift
+      host: "{{ env_var('REDSHIFT_HOST', 'not-set') }}"
+      port: 5439
+      user: "{{ env_var('REDSHIFT_USER', 'not-set') }}"
+      password: "{{ env_var('REDSHIFT_PASSWORD', 'not-set') }}"
+      dbname: "{{ env_var('REDSHIFT_DBNAME', 'not-set') }}"
+      schema: analytics
+      threads: 4

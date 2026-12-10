@@ -1,0 +1,24 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+venv
+venv/
+
+# Secrets (copy .env.example to .env and fill in)
+.env
+
+# dbt artifacts
+target/
+dbt_packages/
+logs/
+.user.yml
+
+# Local editor settings (contain absolute paths)
+.vscode/
+.claude/

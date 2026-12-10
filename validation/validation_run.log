@@ -1,0 +1,328 @@
+Validation run: 2026-12-10 13:43 UTC | Python 3.14.4 | reporting_date var default 2026-08-20
+
+================================================================
+$ venv/bin/dbt --version
+================================================================
+Core:
+  - installed: 1.12.8
+  - latest:    1.12.8 - Up to date!
+Plugins:
+  - postgres: 1.11.0 - Up to date!
+[exit code: 0]
+
+================================================================
+$ venv/bin/dbt debug
+================================================================
+13:43:27  Running with dbt=1.12.8
+13:43:27  dbt version: 1.12.8
+13:43:27  python version: 3.14.4
+13:43:27  python path: /home/hassan/Desktop/AE TASK/ae_task_dbt/venv/bin/python3
+13:43:27  os info: Linux-7.0.0-48-generic-x86_64-with-glibc2.43
+13:43:27  Using profiles dir at /home/hassan/Desktop/AE TASK/ae_task_dbt
+13:43:27  Using profiles.yml file at /home/hassan/Desktop/AE TASK/ae_task_dbt/profiles.yml
+13:43:27  Using dbt_project.yml file at /home/hassan/Desktop/AE TASK/ae_task_dbt/dbt_project.yml
+13:43:27  adapter type: postgres
+13:43:27  adapter version: 1.11.0
+13:43:27  Configuration:
+13:43:27    profiles.yml file [OK found and valid]
+13:43:27    dbt_project.yml file [OK found and valid]
+13:43:27  Required dependencies:
+13:43:27   - git [OK found]
+13:43:27  Connection:
+13:43:27    host: <redacted>
+13:43:27    port: 5432
+13:43:27    user: <redacted>
+13:43:27    database: sale_opportunity_v1
+13:43:27    schema: analytics
+13:43:27    connect_timeout: 30
+13:43:27    role: None
+13:43:27    search_path: None
+13:43:27    keepalives_idle: 0
+13:43:27    sslmode: require
+13:43:27    sslcert: None
+13:43:27    sslkey: None
+13:43:27    sslrootcert: None
+13:43:27    application_name: dbt
+13:43:27    autocommit: False
+13:43:27    retries: 1
+13:43:27  Registered adapter: postgres=1.11.0
+13:43:29    Connection test: [OK connection ok]
+13:43:29  All checks passed!
+[exit code: 0]
+
+================================================================
+$ venv/bin/dbt build
+================================================================
+13:43:33  Running with dbt=1.12.8
+13:43:33  Registered adapter: postgres=1.11.0
+13:43:34  Found 8 models, 73 data tests, 4 seeds, 5 metrics, 482 macros, 1 semantic model
+13:43:34  
+13:43:34  Concurrency: 4 threads (target='dev')
+13:43:34  
+13:43:46  4 of 85 START seed file raw.src_opportunity_stage_history ...................... [RUN]
+13:43:46  3 of 85 START seed file raw.src_crm_tasks ...................................... [RUN]
+13:43:46  1 of 85 START sql table model utilities.metricflow_time_spine .................. [RUN]
+13:43:46  2 of 85 START seed file raw.src_crm_opportunities .............................. [RUN]
+13:43:50  4 of 85 OK loaded seed file raw.src_opportunity_stage_history .................. [INSERT 41 in 3.28s]
+13:43:50  5 of 85 START seed file raw.src_sales_people ................................... [RUN]
+13:43:50  3 of 85 OK loaded seed file raw.src_crm_tasks .................................. [INSERT 28 in 3.32s]
+13:43:50  2 of 85 OK loaded seed file raw.src_crm_opportunities .......................... [INSERT 20 in 3.33s]
+13:43:50  6 of 85 START test not_null_src_opportunity_stage_history_opportunity_id ....... [RUN]
+13:43:50  7 of 85 START test not_null_src_opportunity_stage_history_stage_event_id ....... [RUN]
+13:43:50  1 of 85 OK created sql table model utilities.metricflow_time_spine ............. [SELECT 365 in 4.15s]
+13:43:50  8 of 85 START test unique_src_opportunity_stage_history_stage_event_id ......... [RUN]
+13:43:52  6 of 85 PASS not_null_src_opportunity_stage_history_opportunity_id ............. [PASS in 2.72s]
+13:43:52  9 of 85 START test accepted_values_src_crm_tasks_task_status__Completed__In_Progress__Not_Started  [RUN]
+13:43:52  7 of 85 PASS not_null_src_opportunity_stage_history_stage_event_id ............. [PASS in 2.79s]
+13:43:52  10 of 85 START test not_null_src_crm_tasks_task_id ............................. [RUN]
+13:43:53  5 of 85 OK loaded seed file raw.src_sales_people ............................... [INSERT 13 in 3.16s]
+13:43:53  11 of 85 START test unique_src_crm_tasks_task_id ............................... [RUN]
+13:43:53  8 of 85 PASS unique_src_opportunity_stage_history_stage_event_id ............... [PASS in 2.47s]
+13:43:53  12 of 85 START test not_null_src_crm_opportunities_opportunity_id .............. [RUN]
+13:43:55  10 of 85 PASS not_null_src_crm_tasks_task_id ................................... [PASS in 2.50s]
+13:43:55  13 of 85 START test unique_src_crm_opportunities_opportunity_id ................ [RUN]
+13:43:55  9 of 85 PASS accepted_values_src_crm_tasks_task_status__Completed__In_Progress__Not_Started  [PASS in 2.78s]
+13:43:55  14 of 85 START test not_null_metricflow_time_spine_date_day .................... [RUN]
+13:43:56  11 of 85 PASS unique_src_crm_tasks_task_id ..................................... [PASS in 2.72s]
+13:43:56  15 of 85 START test unique_metricflow_time_spine_date_day ...................... [RUN]
+13:43:56  12 of 85 PASS not_null_src_crm_opportunities_opportunity_id .................... [PASS in 2.81s]
+13:43:56  16 of 85 START test not_null_src_sales_people_employee_id ...................... [RUN]
+13:43:58  13 of 85 PASS unique_src_crm_opportunities_opportunity_id ...................... [PASS in 2.65s]
+13:43:58  17 of 85 START test unique_src_sales_people_employee_id ........................ [RUN]
+13:43:58  14 of 85 PASS not_null_metricflow_time_spine_date_day .......................... [PASS in 2.70s]
+13:43:58  18 of 85 START sql view model staging.stg_opportunity_stage_history ............ [RUN]
+13:43:58  16 of 85 PASS not_null_src_sales_people_employee_id ............................ [PASS in 2.46s]
+13:43:58  19 of 85 START sql view model staging.stg_crm_tasks ............................ [RUN]
+13:43:58  15 of 85 PASS unique_metricflow_time_spine_date_day ............................ [PASS in 2.77s]
+13:43:58  20 of 85 START sql view model staging.stg_crm_opportunities .................... [RUN]
+13:44:00  17 of 85 PASS unique_src_sales_people_employee_id .............................. [PASS in 2.64s]
+13:44:00  21 of 85 START sql view model staging.stg_sales_people ......................... [RUN]
+13:44:01  18 of 85 OK created sql view model staging.stg_opportunity_stage_history ....... [CREATE VIEW in 3.51s]
+13:44:01  22 of 85 START test not_null_stg_opportunity_stage_history_opportunity_id ...... [RUN]
+13:44:02  20 of 85 OK created sql view model staging.stg_crm_opportunities ............... [CREATE VIEW in 3.23s]
+13:44:02  23 of 85 START test not_null_stg_opportunity_stage_history_stage_changed_at .... [RUN]
+13:44:02  19 of 85 OK created sql view model staging.stg_crm_tasks ....................... [CREATE VIEW in 3.42s]
+13:44:02  24 of 85 START test not_null_stg_opportunity_stage_history_stage_event_id ...... [RUN]
+13:44:04  22 of 85 PASS not_null_stg_opportunity_stage_history_opportunity_id ............ [PASS in 2.39s]
+13:44:04  25 of 85 START test not_null_stg_opportunity_stage_history_stage_name .......... [RUN]
+13:44:04  21 of 85 OK created sql view model staging.stg_sales_people .................... [CREATE VIEW in 3.73s]
+13:44:04  26 of 85 START test unique_stg_opportunity_stage_history_stage_event_id ........ [RUN]
+13:44:04  24 of 85 PASS not_null_stg_opportunity_stage_history_stage_event_id ............ [PASS in 2.40s]
+13:44:04  27 of 85 START test not_null_stg_crm_opportunities_is_test_record .............. [RUN]
+13:44:04  23 of 85 PASS not_null_stg_opportunity_stage_history_stage_changed_at .......... [PASS in 2.61s]
+13:44:04  28 of 85 START test not_null_stg_crm_opportunities_opportunity_id .............. [RUN]
+13:44:06  25 of 85 PASS not_null_stg_opportunity_stage_history_stage_name ................ [PASS in 2.46s]
+13:44:06  29 of 85 START test not_null_stg_crm_opportunities_owner_id .................... [RUN]
+13:44:07  26 of 85 PASS unique_stg_opportunity_stage_history_stage_event_id .............. [PASS in 2.81s]
+13:44:07  30 of 85 START test relationships_stg_opportunity_stage_history_opportunity_id__opportunity_id__ref_stg_crm_opportunities_  [RUN]
+13:44:07  28 of 85 PASS not_null_stg_crm_opportunities_opportunity_id .................... [PASS in 2.76s]
+13:44:07  27 of 85 PASS not_null_stg_crm_opportunities_is_test_record .................... [PASS in 2.85s]
+13:44:07  31 of 85 START test unique_stg_crm_opportunities_opportunity_id ................ [RUN]
+13:44:07  32 of 85 START test accepted_values_stg_crm_tasks_task_status__Completed__In_Progress__Not_Started  [RUN]
+13:44:09  29 of 85 PASS not_null_stg_crm_opportunities_owner_id .......................... [PASS in 2.42s]
+13:44:09  33 of 85 START test not_null_stg_crm_tasks_is_completed ........................ [RUN]
+13:44:10  31 of 85 PASS unique_stg_crm_opportunities_opportunity_id ...................... [PASS in 2.62s]
+13:44:10  34 of 85 START test not_null_stg_crm_tasks_is_open ............................. [RUN]
+13:44:10  30 of 85 PASS relationships_stg_opportunity_stage_history_opportunity_id__opportunity_id__ref_stg_crm_opportunities_  [PASS in 2.76s]
+13:44:10  35 of 85 START test not_null_stg_crm_tasks_opportunity_id ...................... [RUN]
+13:44:10  32 of 85 PASS accepted_values_stg_crm_tasks_task_status__Completed__In_Progress__Not_Started  [PASS in 2.87s]
+13:44:10  36 of 85 START test not_null_stg_crm_tasks_task_created_at ..................... [RUN]
+13:44:11  33 of 85 PASS not_null_stg_crm_tasks_is_completed .............................. [PASS in 2.38s]
+13:44:11  37 of 85 START test not_null_stg_crm_tasks_task_id ............................. [RUN]
+13:44:12  34 of 85 PASS not_null_stg_crm_tasks_is_open ................................... [PASS in 2.51s]
+13:44:12  38 of 85 START test relationships_stg_crm_tasks_opportunity_id__opportunity_id__ref_stg_crm_opportunities_  [RUN]
+13:44:12  35 of 85 PASS not_null_stg_crm_tasks_opportunity_id ............................ [PASS in 2.59s]
+13:44:12  39 of 85 START test unique_stg_crm_tasks_task_id ............................... [RUN]
+13:44:13  36 of 85 PASS not_null_stg_crm_tasks_task_created_at ........................... [PASS in 2.73s]
+13:44:13  40 of 85 START test not_null_stg_sales_people_employee_id ...................... [RUN]
+13:44:14  37 of 85 PASS not_null_stg_crm_tasks_task_id ................................... [PASS in 2.64s]
+13:44:14  41 of 85 START test not_null_stg_sales_people_employee_role .................... [RUN]
+13:44:15  39 of 85 PASS unique_stg_crm_tasks_task_id ..................................... [PASS in 2.46s]
+13:44:15  42 of 85 START test not_null_stg_sales_people_is_active ........................ [RUN]
+13:44:15  38 of 85 PASS relationships_stg_crm_tasks_opportunity_id__opportunity_id__ref_stg_crm_opportunities_  [PASS in 2.78s]
+13:44:15  43 of 85 START test relationships_stg_crm_opportunities_owner_id__employee_id__ref_stg_sales_people_  [RUN]
+13:44:15  40 of 85 PASS not_null_stg_sales_people_employee_id ............................ [PASS in 2.42s]
+13:44:15  44 of 85 START test unique_stg_sales_people_employee_id ........................ [RUN]
+13:44:16  41 of 85 PASS not_null_stg_sales_people_employee_role .......................... [PASS in 2.52s]
+13:44:16  45 of 85 START sql view model intermediate.int_opportunity_latest_stage ........ [RUN]
+13:44:17  42 of 85 PASS not_null_stg_sales_people_is_active .............................. [PASS in 2.69s]
+13:44:17  46 of 85 START sql view model intermediate.int_opportunity_task_summary ........ [RUN]
+13:44:18  43 of 85 WARN 1 relationships_stg_crm_opportunities_owner_id__employee_id__ref_stg_sales_people_  [WARN 1 in 2.57s]
+13:44:18  44 of 85 PASS unique_stg_sales_people_employee_id .............................. [PASS in 2.71s]
+13:44:19  45 of 85 OK created sql view model intermediate.int_opportunity_latest_stage ... [CREATE VIEW in 2.97s]
+13:44:19  48 of 85 START test not_null_int_opportunity_latest_stage_days_in_current_stage  [RUN]
+13:44:19  49 of 85 START test not_null_int_opportunity_latest_stage_latest_stage ......... [RUN]
+13:44:19  47 of 85 START test accepted_values_int_opportunity_latest_stage_pipeline_category__active__on_hold__won__lost__unknown  [RUN]
+13:44:21  46 of 85 OK created sql view model intermediate.int_opportunity_task_summary ... [CREATE VIEW in 3.24s]
+13:44:21  50 of 85 START test not_null_int_opportunity_latest_stage_latest_stage_changed_at  [RUN]
+13:44:22  47 of 85 PASS accepted_values_int_opportunity_latest_stage_pipeline_category__active__on_hold__won__lost__unknown  [PASS in 2.72s]
+13:44:22  51 of 85 START test not_null_int_opportunity_latest_stage_opportunity_id ....... [RUN]
+13:44:22  48 of 85 PASS not_null_int_opportunity_latest_stage_days_in_current_stage ...... [PASS in 2.79s]
+13:44:22  52 of 85 START test not_null_int_opportunity_latest_stage_pipeline_category .... [RUN]
+13:44:22  49 of 85 PASS not_null_int_opportunity_latest_stage_latest_stage ............... [PASS in 2.86s]
+13:44:22  53 of 85 START test relationships_int_opportunity_latest_stage_opportunity_id__opportunity_id__ref_stg_crm_opportunities_  [RUN]
+13:44:23  50 of 85 PASS not_null_int_opportunity_latest_stage_latest_stage_changed_at .... [PASS in 2.64s]
+13:44:23  54 of 85 START test unique_int_opportunity_latest_stage_opportunity_id ......... [RUN]
+13:44:25  52 of 85 PASS not_null_int_opportunity_latest_stage_pipeline_category .......... [PASS in 2.44s]
+13:44:25  55 of 85 START test assert_task_counts_consistent .............................. [RUN]
+13:44:25  53 of 85 PASS relationships_int_opportunity_latest_stage_opportunity_id__opportunity_id__ref_stg_crm_opportunities_  [PASS in 2.49s]
+13:44:25  56 of 85 START test not_null_int_opportunity_task_summary_has_recent_follow_up . [RUN]
+13:44:25  51 of 85 PASS not_null_int_opportunity_latest_stage_opportunity_id ............. [PASS in 2.85s]
+13:44:25  57 of 85 START test not_null_int_opportunity_task_summary_latest_task_activity_at  [RUN]
+13:44:26  54 of 85 PASS unique_int_opportunity_latest_stage_opportunity_id ............... [PASS in 2.86s]
+13:44:26  58 of 85 START test not_null_int_opportunity_task_summary_opportunity_id ....... [RUN]
+13:44:27  55 of 85 PASS assert_task_counts_consistent .................................... [PASS in 2.71s]
+13:44:27  59 of 85 START test relationships_int_opportunity_task_summary_opportunity_id__opportunity_id__ref_stg_crm_opportunities_  [RUN]
+13:44:27  56 of 85 PASS not_null_int_opportunity_task_summary_has_recent_follow_up ....... [PASS in 2.73s]
+13:44:27  60 of 85 START test unique_int_opportunity_task_summary_opportunity_id ......... [RUN]
+13:44:28  57 of 85 PASS not_null_int_opportunity_task_summary_latest_task_activity_at .... [PASS in 2.73s]
+13:44:29  58 of 85 PASS not_null_int_opportunity_task_summary_opportunity_id ............. [PASS in 2.70s]
+13:44:30  59 of 85 PASS relationships_int_opportunity_task_summary_opportunity_id__opportunity_id__ref_stg_crm_opportunities_  [PASS in 2.65s]
+13:44:30  60 of 85 PASS unique_int_opportunity_task_summary_opportunity_id ............... [PASS in 2.68s]
+13:44:30  61 of 85 START sql table model marts.fct_sales_pipeline_health ................. [RUN]
+13:44:33  61 of 85 OK created sql table model marts.fct_sales_pipeline_health ............ [SELECT 20 in 3.24s]
+13:44:33  63 of 85 START test accepted_values_fct_sales_pipeline_health_owner_role__Sales_Representative__Sales_Manager__Sales_Development_Representative__Account_Executive__Sales_Operations  [RUN]
+13:44:33  62 of 85 START test accepted_values_fct_sales_pipeline_health_follow_up_reason__Stale_stage__Overdue_task_s___No_recent_follow_up__Stale_stage_Overdue_task_s___Stale_stage_No_recent_follow_up__Overdue_task_s_No_recent_follow_up__Stale_stage_Overdue_task_s_No_recent_follow_up  [RUN]
+13:44:33  64 of 85 START test accepted_values_fct_sales_pipeline_health_pipeline_category__active__on_hold__won__lost__unknown  [RUN]
+13:44:33  65 of 85 START test assert_follow_up_flags_consistent .......................... [RUN]
+13:44:36  64 of 85 PASS accepted_values_fct_sales_pipeline_health_pipeline_category__active__on_hold__won__lost__unknown  [PASS in 2.94s]
+13:44:36  66 of 85 START test assert_mart_row_count_matches_opportunities ................ [RUN]
+13:44:36  65 of 85 PASS assert_follow_up_flags_consistent ................................ [PASS in 2.99s]
+13:44:36  67 of 85 START test not_null_fct_sales_pipeline_health_created_at .............. [RUN]
+13:44:36  62 of 85 PASS accepted_values_fct_sales_pipeline_health_follow_up_reason__Stale_stage__Overdue_task_s___No_recent_follow_up__Stale_stage_Overdue_task_s___Stale_stage_No_recent_follow_up__Overdue_task_s_No_recent_follow_up__Stale_stage_Overdue_task_s_No_recent_follow_up  [PASS in 3.05s]
+13:44:36  68 of 85 START test not_null_fct_sales_pipeline_health_created_date ............ [RUN]
+13:44:36  63 of 85 PASS accepted_values_fct_sales_pipeline_health_owner_role__Sales_Representative__Sales_Manager__Sales_Development_Representative__Account_Executive__Sales_Operations  [PASS in 3.09s]
+13:44:36  69 of 85 START test not_null_fct_sales_pipeline_health_has_recent_follow_up .... [RUN]
+13:44:39  66 of 85 PASS assert_mart_row_count_matches_opportunities ...................... [PASS in 2.62s]
+13:44:39  70 of 85 START test not_null_fct_sales_pipeline_health_is_eligible ............. [RUN]
+13:44:39  69 of 85 PASS not_null_fct_sales_pipeline_health_has_recent_follow_up .......... [PASS in 2.51s]
+13:44:39  71 of 85 START test not_null_fct_sales_pipeline_health_is_reason_no_recent_activity  [RUN]
+13:44:39  68 of 85 PASS not_null_fct_sales_pipeline_health_created_date .................. [PASS in 2.60s]
+13:44:39  72 of 85 START test not_null_fct_sales_pipeline_health_is_reason_overdue_tasks . [RUN]
+13:44:39  67 of 85 PASS not_null_fct_sales_pipeline_health_created_at .................... [PASS in 2.72s]
+13:44:39  73 of 85 START test not_null_fct_sales_pipeline_health_is_reason_stale ......... [RUN]
+13:44:41  72 of 85 PASS not_null_fct_sales_pipeline_health_is_reason_overdue_tasks ....... [PASS in 2.47s]
+13:44:42  74 of 85 START test not_null_fct_sales_pipeline_health_is_stale ................ [RUN]
+13:44:42  70 of 85 PASS not_null_fct_sales_pipeline_health_is_eligible ................... [PASS in 2.63s]
+13:44:42  71 of 85 PASS not_null_fct_sales_pipeline_health_is_reason_no_recent_activity .. [PASS in 2.62s]
+13:44:42  75 of 85 START test not_null_fct_sales_pipeline_health_is_test_record .......... [RUN]
+13:44:42  76 of 85 START test not_null_fct_sales_pipeline_health_open_task_count ......... [RUN]
+13:44:42  73 of 85 PASS not_null_fct_sales_pipeline_health_is_reason_stale ............... [PASS in 2.56s]
+13:44:42  77 of 85 START test not_null_fct_sales_pipeline_health_opportunity_id .......... [RUN]
+13:44:44  77 of 85 PASS not_null_fct_sales_pipeline_health_opportunity_id ................ [PASS in 2.49s]
+13:44:44  75 of 85 PASS not_null_fct_sales_pipeline_health_is_test_record ................ [PASS in 2.59s]
+13:44:44  78 of 85 START test not_null_fct_sales_pipeline_health_opportunity_name ........ [RUN]
+13:44:44  79 of 85 START test not_null_fct_sales_pipeline_health_overdue_task_count ...... [RUN]
+13:44:44  74 of 85 PASS not_null_fct_sales_pipeline_health_is_stale ...................... [PASS in 2.79s]
+13:44:44  80 of 85 START test not_null_fct_sales_pipeline_health_owner_id ................ [RUN]
+13:44:44  76 of 85 PASS not_null_fct_sales_pipeline_health_open_task_count ............... [PASS in 2.84s]
+13:44:44  81 of 85 START test not_null_fct_sales_pipeline_health_pipeline_category ....... [RUN]
+13:44:47  78 of 85 PASS not_null_fct_sales_pipeline_health_opportunity_name .............. [PASS in 2.62s]
+13:44:47  82 of 85 START test not_null_fct_sales_pipeline_health_reporting_date .......... [RUN]
+13:44:47  79 of 85 PASS not_null_fct_sales_pipeline_health_overdue_task_count ............ [PASS in 2.67s]
+13:44:47  83 of 85 START test not_null_fct_sales_pipeline_health_requires_follow_up ...... [RUN]
+13:44:47  80 of 85 PASS not_null_fct_sales_pipeline_health_owner_id ...................... [PASS in 2.70s]
+13:44:47  84 of 85 START test not_null_fct_sales_pipeline_health_task_count .............. [RUN]
+13:44:47  81 of 85 PASS not_null_fct_sales_pipeline_health_pipeline_category ............. [PASS in 2.80s]
+13:44:47  85 of 85 START test unique_fct_sales_pipeline_health_opportunity_id ............ [RUN]
+13:44:49  83 of 85 PASS not_null_fct_sales_pipeline_health_requires_follow_up ............ [PASS in 2.43s]
+13:44:50  82 of 85 PASS not_null_fct_sales_pipeline_health_reporting_date ................ [PASS in 2.69s]
+13:44:50  84 of 85 PASS not_null_fct_sales_pipeline_health_task_count .................... [PASS in 2.70s]
+13:44:50  85 of 85 PASS unique_fct_sales_pipeline_health_opportunity_id .................. [PASS in 2.72s]
+13:44:52  
+13:44:52  Finished running 4 seeds, 2 table models, 73 data tests, 6 view models in 0 hours 1 minutes and 18.78 seconds (78.78s).
+13:44:53  
+13:44:53  Completed with 1 warning:
+13:44:53  
+13:44:53  [WARNING]: in test relationships_stg_crm_opportunities_owner_id__employee_id__ref_stg_sales_people_ (models/staging/_stg_models.yml)
+13:44:53  [WARNING]: Got 1 result, configured to warn if != 0
+13:44:53  
+13:44:53    compiled code at target/compiled/ae_task_dbt/models/staging/_stg_models.yml/relationships_stg_crm_opportun_31bd582e985145a80ef21cb36ba2670b.sql
+13:44:53  
+13:44:53  Done. PASS=84 WARN=1 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=85
+[exit code: 0]
+
+================================================================
+$ venv/bin/dbt docs generate
+================================================================
+13:44:56  Running with dbt=1.12.8
+13:44:56  Registered adapter: postgres=1.11.0
+13:44:57  Found 8 models, 73 data tests, 4 seeds, 5 metrics, 482 macros, 1 semantic model
+13:44:57  
+13:44:57  Concurrency: 4 threads (target='dev')
+13:44:57  
+13:45:07  Building catalog
+13:45:10  Catalog written to /home/hassan/Desktop/AE TASK/ae_task_dbt/target/catalog.json
+[exit code: 0]
+
+================================================================
+$ venv/bin/mf validate-configs
+================================================================
+(To see warnings and future-errors, run again with flag `--show-all`)
+✔ 🎉 Successfully parsed manifest from dbt project
+✔ 🎉 Successfully validated the semantics of built manifest (ERRORS: 0, FUTURE_ERRORS: 0, WARNINGS: 0)
+✔ 🎉 Successfully validated semantic models against data warehouse (ERRORS: 0, FUTURE_ERRORS: 0, WARNINGS: 0)
+✔ 🎉 Successfully validated dimensions against data warehouse (ERRORS: 0, FUTURE_ERRORS: 0, WARNINGS: 0)
+✔ 🎉 Successfully validated entities against data warehouse (ERRORS: 0, FUTURE_ERRORS: 0, WARNINGS: 0)
+✔ 🎉 Successfully validated measures against data warehouse (ERRORS: 0, FUTURE_ERRORS: 0, WARNINGS: 0)
+✔ 🎉 Successfully validated metrics against data warehouse (ERRORS: 0, FUTURE_ERRORS: 0, WARNINGS: 0)
+[exit code: 0]
+
+================================================================
+$ venv/bin/mf query --metrics eligible_active_pipeline_amount,stale_pipeline_amount,stale_pipeline_rate,stale_opportunity_count,pipeline_requiring_follow_up_amount
+================================================================
+✔ Success 🦄 - query completed after 2.68 seconds
+  eligible_active_pipeline_amount    stale_pipeline_amount    stale_opportunity_count    stale_pipeline_rate    pipeline_requiring_follow_up_amount
+---------------------------------  -----------------------  -------------------------  ---------------------  -------------------------------------
+                         1.07e+06                   739000                          6               0.690654                                 849000
+[exit code: 0]
+
+================================================================
+$ venv/bin/mf query --metrics eligible_active_pipeline_amount,stale_pipeline_amount,stale_pipeline_rate,pipeline_requiring_follow_up_amount --group-by opportunity__team_lead --order opportunity__team_lead
+================================================================
+✔ Success 🦄 - query completed after 2.83 seconds
+opportunity__team_lead      eligible_active_pipeline_amount    stale_pipeline_amount    stale_pipeline_rate    pipeline_requiring_follow_up_amount
+------------------------  ---------------------------------  -----------------------  ---------------------  -------------------------------------
+Casey Nguyen                                         169000                    59000               0.349112                                 169000
+Jordan Smith                                         443000                   345000               0.778781                                 345000
+Morgan Lee                                           458000                   335000               0.731441                                 335000
+[exit code: 0]
+
+================================================================
+$ venv/bin/mf query --metrics eligible_active_pipeline_amount,stale_opportunity_count --group-by opportunity__latest_stage --order opportunity__latest_stage
+================================================================
+✔ Success 🦄 - query completed after 2.90 seconds
+opportunity__latest_stage      eligible_active_pipeline_amount    stale_opportunity_count
+---------------------------  ---------------------------------  -------------------------
+Negotiation                                             269000                          2
+New                                                      38000
+Proposal                                                535000                          2
+Qualified                                               228000                          2
+[exit code: 0]
+
+================================================================
+$ venv/bin/mf query --metrics pipeline_requiring_follow_up_amount --group-by opportunity__follow_up_reason --order opportunity__follow_up_reason
+================================================================
+✔ Success 🦄 - query completed after 2.85 seconds
+opportunity__follow_up_reason                        pipeline_requiring_follow_up_amount
+-------------------------------------------------  -------------------------------------
+No recent follow-up                                                               110000
+Stale stage                                                                        45000
+Stale stage; No recent follow-up
+Stale stage; Overdue task(s)                                                      425000
+Stale stage; Overdue task(s); No recent follow-up                                 269000
+[exit code: 0]
+
+================================================================
+$ venv/bin/mf query --metrics eligible_active_pipeline_amount,stale_pipeline_amount --group-by metric_time__month --order metric_time__month
+================================================================
+✔ Success 🦄 - query completed after 2.79 seconds
+metric_time__month      eligible_active_pipeline_amount    stale_pipeline_amount
+--------------------  ---------------------------------  -----------------------
+2026-01-01T00:00:00                              425000                   425000
+2026-02-01T00:00:00                               85000
+2026-03-01T00:00:00                              210000                   210000
+2026-06-01T00:00:00                              214000                   104000
+2026-07-01T00:00:00                               98000
+2026-08-01T00:00:00                               38000
+[exit code: 0]

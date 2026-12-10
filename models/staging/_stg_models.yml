@@ -1,0 +1,122 @@
+version: 2
+
+models:
+  - name: stg_crm_opportunities
+    description: CRM opportunities, one row per opportunity. Light cleanup only (trimmed IDs and names).
+    columns:
+      - name: opportunity_id
+        description: Unique opportunity identifier.
+        data_tests:
+          - unique
+          - not_null
+      - name: opportunity_name
+        description: Opportunity (deal) name.
+      - name: owner_id
+        description: >
+          Employee ID of the current opportunity owner. OPP-013 references E404,
+          which does not exist in sales people (known orphan, warning only).
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_sales_people')
+                field: employee_id
+              config:
+                severity: warn
+      - name: amount
+        description: Opportunity amount. Null for OPP-010.
+      - name: created_at
+        description: Timestamp the opportunity was created.
+      - name: is_test_record
+        description: True for test records, which are never eligible for the active pipeline.
+        data_tests:
+          - not_null
+
+  - name: stg_sales_people
+    description: Sales people, one row per employee.
+    columns:
+      - name: employee_id
+        description: Unique employee identifier.
+        data_tests:
+          - unique
+          - not_null
+      - name: employee_name
+        description: Employee full name.
+      - name: employee_role
+        description: Employee role. Only Sales Representative and Sales Manager are eligible pipeline owners.
+        data_tests:
+          - not_null
+      - name: team_lead
+        description: Name of the employee's team lead.
+      - name: is_active
+        description: True when the employee is currently active.
+        data_tests:
+          - not_null
+
+  - name: stg_opportunity_stage_history
+    description: Opportunity stage changes, one row per stage event.
+    columns:
+      - name: stage_event_id
+        description: Unique stage event identifier; used as tie-breaker when two events share a timestamp (OPP-020).
+        data_tests:
+          - unique
+          - not_null
+      - name: opportunity_id
+        description: Opportunity whose stage changed.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_crm_opportunities')
+                field: opportunity_id
+      - name: stage_name
+        description: Stage the opportunity moved into.
+        data_tests:
+          - not_null
+      - name: stage_changed_at
+        description: Timestamp of the stage change.
+        data_tests:
+          - not_null
+
+  - name: stg_crm_tasks
+    description: >
+      CRM tasks, one row per task linked to an opportunity. Tasks without an
+      opportunity_id (T025, T026) are excluded because they cannot be attributed.
+    columns:
+      - name: task_id
+        description: Unique task identifier.
+        data_tests:
+          - unique
+          - not_null
+      - name: opportunity_id
+        description: Opportunity the task belongs to.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_crm_opportunities')
+                field: opportunity_id
+      - name: task_status
+        description: Task status as recorded in the CRM.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Completed", "In Progress", "Not Started"]
+              config:
+                severity: warn
+      - name: task_created_at
+        description: Timestamp the task was created.
+        data_tests:
+          - not_null
+      - name: task_due_date
+        description: Task due date. Null tasks can never be overdue (T014).
+      - name: task_completed_at
+        description: Timestamp the task was completed. Null when not completed.
+      - name: is_open
+        description: True when task_status is not Completed. A null status counts as open (assumption pending confirmation).
+        data_tests:
+          - not_null
+      - name: is_completed
+        description: True when task_status is Completed. Always the opposite of is_open.
+        data_tests:
+          - not_null

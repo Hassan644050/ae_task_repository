@@ -1,0 +1,88 @@
+version: 2
+
+seeds:
+  - name: src_crm_opportunities
+    description: >
+      Raw CRM opportunities, one row per opportunity. Loaded unchanged from the
+      CSV provided with the exercise. Known quirks: OPP-010 has no amount;
+      OPP-013 is owned by E404, who is not in src_sales_people; OPP-015 is a
+      test record.
+    columns:
+      - name: opportunity_id
+        description: Unique opportunity identifier.
+        data_tests:
+          - unique
+          - not_null
+      - name: opportunity_name
+        description: Opportunity (deal) name.
+      - name: owner_id
+        description: Employee ID of the current opportunity owner.
+      - name: amount
+        description: Opportunity amount. Can be null (OPP-010).
+      - name: created_at
+        description: Timestamp the opportunity was created.
+      - name: is_test_record
+        description: True when the opportunity is a test record and must be excluded from the pipeline.
+
+  - name: src_crm_tasks
+    description: >
+      Raw CRM tasks, one row per task. Known quirks: T025 and T026 have no
+      opportunity_id; T014 has no due_date.
+    columns:
+      - name: task_id
+        description: Unique task identifier.
+        data_tests:
+          - unique
+          - not_null
+      - name: opportunity_id
+        description: Opportunity the task belongs to. Can be null (orphan tasks).
+      - name: task_status
+        description: Task status as recorded in the CRM.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Completed", "In Progress", "Not Started"]
+              config:
+                severity: warn
+      - name: created_at
+        description: Timestamp the task was created.
+      - name: due_date
+        description: Task due date. Can be null.
+      - name: completed_at
+        description: Timestamp the task was completed. Null when not completed.
+
+  - name: src_opportunity_stage_history
+    description: >
+      Raw opportunity stage changes, one row per stage event. Known quirk:
+      OPP-020 has two events with the same changed_at timestamp.
+    columns:
+      - name: stage_event_id
+        description: Unique stage event identifier, increasing with event order.
+        data_tests:
+          - unique
+          - not_null
+      - name: opportunity_id
+        description: Opportunity whose stage changed.
+        data_tests:
+          - not_null
+      - name: stage_name
+        description: Stage the opportunity moved into.
+      - name: changed_at
+        description: Timestamp of the stage change.
+
+  - name: src_sales_people
+    description: Raw sales people, one row per employee.
+    columns:
+      - name: employee_id
+        description: Unique employee identifier.
+        data_tests:
+          - unique
+          - not_null
+      - name: employee_name
+        description: Employee full name.
+      - name: role
+        description: Employee role. Only Sales Representative and Sales Manager are eligible pipeline owners.
+      - name: team_lead
+        description: Name of the employee's team lead.
+      - name: is_active
+        description: True when the employee is currently active.

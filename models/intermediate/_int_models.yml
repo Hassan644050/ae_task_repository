@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: int_opportunity_latest_stage
+    description: >
+      Latest stage per opportunity, reduced from stage history so it can be
+      joined to the opportunity grain safely. Opportunities without stage
+      history do not appear here and are treated as `unknown` in the mart.
+    columns:
+      - name: opportunity_id
+        description: Opportunity identifier (one row per opportunity).
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_crm_opportunities')
+                field: opportunity_id
+      - name: latest_stage_event_id
+        description: Stage event that set the latest stage. Highest stage_event_id wins on timestamp ties.
+      - name: latest_stage
+        description: Most recent stage name.
+        data_tests:
+          - not_null
+      - name: latest_stage_changed_at
+        description: Timestamp of the latest stage change.
+        data_tests:
+          - not_null
+      - name: pipeline_category
+        description: >
+          Derived from latest_stage: New, Qualified, Proposal, Negotiation = active;
+          On Hold = on_hold; Closed Won = won; Closed Lost = lost; anything else = unknown.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["active", "on_hold", "won", "lost", "unknown"]
+      - name: days_in_current_stage
+        description: Whole days from the latest stage change date to the reporting date.
+        data_tests:
+          - not_null
+
+  - name: int_opportunity_task_summary
+    description: >
+      Task activity aggregated to one row per opportunity, evaluated against
+      the reporting date. Opportunities without tasks do not appear here; the
+      mart treats them as having no recent follow-up.
+    columns:
+      - name: opportunity_id
+        description: Opportunity identifier (one row per opportunity).
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_crm_opportunities')
+                field: opportunity_id
+      - name: task_count
+        description: Number of tasks linked to the opportunity.
+      - name: open_task_count
+        description: Tasks whose status is not Completed (null status counts as open).
+      - name: overdue_task_count
+        description: Open tasks with a non-null due date before the reporting date.
+      - name: latest_task_completed_at
+        description: Most recent completion timestamp. Null when no task is completed.
+      - name: latest_task_created_at
+        description: Most recent task creation timestamp.
+      - name: latest_task_activity_at
+        description: >
+          latest_task_completed_at when the opportunity has a completed task;
+          otherwise latest_task_created_at, regardless of status (assumption
+          pending confirmation).
+        data_tests:
+          - not_null
+      - name: days_since_last_task_activity
+        description: Whole days from the latest task activity date to the reporting date.
+      - name: has_recent_follow_up
+        description: True when the latest task activity is within 14 days of the reporting date.
+        data_tests:
+          - not_null

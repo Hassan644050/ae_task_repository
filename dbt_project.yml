@@ -5,6 +5,11 @@ require-dbt-version: [">=1.12.0", "<1.13.0"]
 
 profile: ae_task_dbt
 
+flags:
+  # dbt 1.12 partial parsing re-attaches model-level metrics when the mart is re-parsed
+  # ("dbt found two metrics with the name ..."). Full parsing is fast for this project.
+  partial_parse: false
+
 model-paths: ["models"]
 seed-paths: ["seeds"]
 macro-paths: ["macros"]

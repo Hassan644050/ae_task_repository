@@ -2,6 +2,12 @@
 -- task activity, and the eligibility / stale / follow-up flags used by the
 -- semantic layer and the follow-up dashboard.
 
+-- Read access for the dashboard's read-only role, re-applied on every build because
+-- dbt recreates the table. Set DASHBOARD_READER_ROLE (e.g. dashboard_reader) to enable;
+-- unset = no grants, so the project still builds where that role does not exist.
+{%- set dashboard_reader = env_var('DASHBOARD_READER_ROLE', '') %}
+{{ config(grants={'select': [dashboard_reader] if dashboard_reader else []}) }}
+
 with opportunities as (
 
     select * from {{ ref('stg_crm_opportunities') }}

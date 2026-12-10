@@ -169,6 +169,10 @@ python dashboard/check_metrics.py
 
 Credentials are read from environment variables only; `.env` is git-ignored.
 
+**Dashboard access:** the deployed dashboard should use a read-only login. [`scripts/create_dashboard_reader.sql`](scripts/create_dashboard_reader.sql) creates `dashboard_reader` (SELECT on the mart only); setting `DASHBOARD_READER_ROLE=dashboard_reader` makes dbt re-apply that grant on every build.
+
+**Note:** `dbt_project.yml` sets `partial_parse: false` because dbt 1.12 partial parsing duplicates model-level metrics when the mart is re-parsed.
+
 ## Project structure
 
 ```
@@ -183,6 +187,7 @@ ae_task_dbt/
 ├── macros/         reporting_date, generate_schema_name
 ├── tests/          3 singular tests
 ├── dashboard/      app.py, metrics.py, check_metrics.py
+├── scripts/        create_dashboard_reader.sql (read-only role for the dashboard)
 ├── validation/     VALIDATION.md and command logs
 └── docs/           dashboard.png, dashboard.pdf, lineage_graph.jpg
 ```

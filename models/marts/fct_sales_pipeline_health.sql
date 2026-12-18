@@ -44,7 +44,7 @@ joined as (
         sales_people.team_lead,
         opportunities.amount,
         opportunities.created_at,
-        cast(opportunities.created_at as date) as created_date,
+        {{ business_date("opportunities.created_at") }} as created_date,  -- New York calendar date
         opportunities.is_test_record,
 
         latest_stage.latest_stage,

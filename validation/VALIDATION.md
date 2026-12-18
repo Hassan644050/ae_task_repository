@@ -1,10 +1,13 @@
 # Validation results
 
-Run on 2026-12-10 against Neon PostgreSQL (target `dev`), dbt Core 1.12.8,
+Run on 2026-12-18 against Neon PostgreSQL (target `dev`), dbt Core 1.12.8,
 dbt-postgres 1.11.0, MetricFlow (dbt-metricflow 0.16.0), Python 3.14.4.
-Reporting date: `2026-08-20` (default of the `reporting_date` var).
+Reporting date: `2026-08-20` (default of the `reporting_date` var). Time zones:
+source `UTC`, business `America/New_York` (re-run after the time zone change;
+all results identical to the first run on 2026-12-10).
 
-Full, unedited command output: [`validation_run.log`](validation_run.log).
+Full command output: [`validation_run.log`](validation_run.log) (database host and
+username redacted). Dashboard vs. semantic layer: [`metric_consistency_check.log`](metric_consistency_check.log).
 
 ## Commands and results
 

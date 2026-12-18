@@ -62,7 +62,7 @@ reporting_date = df["reporting_date"].iloc[0]
 st.title("Sales Pipeline Follow-up")
 st.caption(
     f"Reporting date {reporting_date:%d %b %Y} · source `{MART}` (dbt) · "
-    f"{len(df)} opportunities"
+    f"{len(df)} opportunities · times in New York time (ET)"
 )
 
 # KPI summary
@@ -319,6 +319,7 @@ st.dataframe(
             "open_task_count",
             "overdue_task_count",
             "days_since_last_task_activity",
+            "latest_task_activity_at",
             "follow_up_reasons",
         ]
     ],
@@ -336,6 +337,11 @@ st.dataframe(
         "open_task_count": st.column_config.NumberColumn("Open", width="small", help="Open tasks"),
         "overdue_task_count": st.column_config.NumberColumn("Overdue", width="small", help="Overdue tasks"),
         "days_since_last_task_activity": st.column_config.NumberColumn("Idle days", width="small", help="Days since the last task activity"),
+        "latest_task_activity_at": st.column_config.DatetimeColumn(
+            "Last activity (ET)",
+            format="D MMM, h:mm a",
+            help="Latest task completion (or creation, if none completed), in New York time",
+        ),
         "follow_up_reasons": st.column_config.ListColumn("Follow-up reasons", width="large"),
     },
 )

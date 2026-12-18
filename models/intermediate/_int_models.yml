@@ -36,7 +36,7 @@ models:
               arguments:
                 values: ["active", "on_hold", "won", "lost", "unknown"]
       - name: days_in_current_stage
-        description: Whole days from the latest stage change date to the reporting date.
+        description: Whole days from the latest stage change date (New York calendar) to the reporting date.
         data_tests:
           - not_null
 
@@ -73,7 +73,7 @@ models:
         data_tests:
           - not_null
       - name: days_since_last_task_activity
-        description: Whole days from the latest task activity date to the reporting date.
+        description: Whole days from the latest task activity date (New York calendar) to the reporting date.
       - name: has_recent_follow_up
         description: True when the latest task activity is within 14 days of the reporting date.
         data_tests:

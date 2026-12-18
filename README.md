@@ -42,7 +42,9 @@ src_crm_tasks ───────── stg_crm_tasks ────────
 | **Utilities** (`utilities`) | `metricflow_time_spine` (daily calendar for 2026) required by MetricFlow. |
 
 All date logic uses one macro, [`reporting_date()`](macros/reporting_date.sql), driven by
-the `reporting_date` var. SQL is written to also run on Redshift: no `DISTINCT ON`,
+the `reporting_date` var. Time zones are handled once in [`macros/timezone.sql`](macros/timezone.sql):
+the CRM's UTC timestamps become timezone-aware in staging, and every day-based rule counts days
+on the client's New York calendar. SQL is written to also run on Redshift: no `DISTINCT ON`,
 `FILTER`, or `IS DISTINCT FROM`; dates via `dbt.datediff`; latest record via `row_number()`.
 
 ### Business rules as implemented
@@ -108,16 +110,17 @@ lives in one place in the code so it can be changed easily.
 
 | # | Assumption | Where |
 |---|---|---|
-| 1 | **Reporting date** is configurable; default `2026-08-20` (last activity in the data). Using today's date would make every opportunity stale. Override: `--vars '{reporting_date: "2026-07-31"}'`; `null` uses `current_date`. | `dbt_project.yml`, `reporting_date()` macro |
+| 1 | **Reporting date** is configurable; default `2026-08-20` (last activity in the data). Using today's date would make every opportunity stale. Override: `--vars '{reporting_date: "2026-07-31"}'`; `null` uses today's date in New York time. | `dbt_project.yml`, `reporting_date()` macro |
 | 2 | **Current owner** is used; the data has one owner per opportunity and no ownership history. | mart join |
 | 3 | **Null `task_status`** counts as open (literally "not Completed"). No nulls in the current data. | `stg_crm_tasks.is_open` |
 | 4 | **Fallback when no task is completed:** the most recently created task counts as activity regardless of status. | `int_opportunity_task_summary` |
 | 5 | **Stale pipeline rate** is amount-based (stale amount ÷ eligible amount), consistent with the other amount metrics. | `stale_pipeline_rate` |
-| 6 | **Day boundaries:** stale = more than 14 days; recent = 14 days or fewer (inclusive); overdue = due date strictly before the reporting date. Days are counted between dates (timestamps truncated). | intermediate models |
+| 6 | **Day boundaries:** stale = more than 14 days; recent = 14 days or fewer (inclusive); overdue = due date strictly before the reporting date. Days are counted between calendar dates in New York time. | intermediate models |
 | 7 | **Stage tie-break:** when two stage events share a timestamp (OPP-020), the higher `stage_event_id` wins. | `int_opportunity_latest_stage` |
 | 8 | **Literal activity rule:** if an opportunity has any completed task, its latest completion is used even when a newer open task exists (affects OPP-003 and OPP-011). | `int_opportunity_task_summary` |
 | 9 | **Data quality:** tasks without an opportunity (T025, T026) are dropped; an owner missing from sales people (OPP-013, E404) makes the opportunity ineligible (relationship test set to `warn`); a null amount (OPP-010) is ignored in sums but included in counts. | staging, mart, tests |
-| 10 | **Platform:** only the CSVs were provided and Redshift access was not available, so the project runs on **Neon PostgreSQL** with dbt seeds. SQL is Redshift-compatible and `profiles.yml` has a `redshift` target. | `profiles.yml` |
+| 10 | **Time zones:** the CRM exports UTC (confirmed); the client works in New York time. Timestamps become timezone-aware UTC in staging; days and the reporting date are cut on the `America/New_York` calendar; the dashboard shows times in ET. No timestamp in this dataset changes calendar day after conversion, so the metrics are unchanged. | `source_timezone` / `business_timezone` vars, [`macros/timezone.sql`](macros/timezone.sql) |
+| 11 | **Platform:** only the CSVs were provided and Redshift access was not available, so the project runs on **Neon PostgreSQL** with dbt seeds. SQL is Redshift-compatible and `profiles.yml` has a `redshift` target. | `profiles.yml` |
 
 ## 5. Validation performed
 
@@ -184,7 +187,7 @@ ae_task_dbt/
 │   ├── intermediate/   2 int_ models + _int_models.yml
 │   ├── marts/          fct_sales_pipeline_health, semantic model + metrics, exposure
 │   └── utilities/      metricflow_time_spine
-├── macros/         reporting_date, generate_schema_name
+├── macros/         reporting_date, timezone (to_utc, business_date), generate_schema_name
 ├── tests/          3 singular tests
 ├── dashboard/      app.py, metrics.py, check_metrics.py
 ├── scripts/        create_dashboard_reader.sql (read-only role for the dashboard)

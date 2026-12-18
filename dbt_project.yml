@@ -24,8 +24,15 @@ vars:
   # Single reference date for stale, overdue, and recent-follow-up logic.
   # Default = last activity in the source data. Override per run:
   #   dbt build --vars '{reporting_date: "2026-07-31"}'
-  # Set to null to use current_date at run time.
+  # Set to null to use today's date in business_timezone at run time.
   reporting_date: "2026-08-20"
+  #reporting_date: null
+
+  # Time zones: the CRM exports naive timestamps in UTC (confirmed); the client works in
+  # New York time. Days (stale, recent follow-up, created date, "today") are cut in
+  # business_timezone. Use named zones, not offsets, so daylight saving is handled.
+  source_timezone: "UTC"
+  business_timezone: "America/New_York"
 
 seeds:
   ae_task_dbt:

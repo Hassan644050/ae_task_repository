@@ -41,9 +41,10 @@ activity as (
 
 select
     activity.*,
-    {{ dbt.datediff("cast(latest_task_activity_at as date)", reporting_date(), "day") }} as days_since_last_task_activity,
+    -- Days counted on the New York calendar (business_timezone).
+    {{ dbt.datediff(business_date("latest_task_activity_at"), reporting_date(), "day") }} as days_since_last_task_activity,
     case
-        when {{ dbt.datediff("cast(latest_task_activity_at as date)", reporting_date(), "day") }} <= 14
+        when {{ dbt.datediff(business_date("latest_task_activity_at"), reporting_date(), "day") }} <= 14
         then true else false
     end as has_recent_follow_up
 from activity

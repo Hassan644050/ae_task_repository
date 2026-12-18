@@ -26,7 +26,7 @@ models:
       - name: amount
         description: Opportunity amount. Null for OPP-010.
       - name: created_at
-        description: Timestamp the opportunity was created.
+        description: Timestamp the opportunity was created (timezone-aware; CRM exports UTC).
       - name: is_test_record
         description: True for test records, which are never eligible for the active pipeline.
         data_tests:
@@ -74,7 +74,7 @@ models:
         data_tests:
           - not_null
       - name: stage_changed_at
-        description: Timestamp of the stage change.
+        description: Timestamp of the stage change (timezone-aware; CRM exports UTC).
         data_tests:
           - not_null
 
@@ -105,13 +105,13 @@ models:
               config:
                 severity: warn
       - name: task_created_at
-        description: Timestamp the task was created.
+        description: Timestamp the task was created (timezone-aware; CRM exports UTC).
         data_tests:
           - not_null
       - name: task_due_date
         description: Task due date. Null tasks can never be overdue (T014).
       - name: task_completed_at
-        description: Timestamp the task was completed. Null when not completed.
+        description: Timestamp the task was completed (timezone-aware; CRM exports UTC). Null when not completed.
       - name: is_open
         description: True when task_status is not Completed. A null status counts as open (assumption pending confirmation).
         data_tests:

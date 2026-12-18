@@ -12,6 +12,10 @@ import psycopg2
 
 MART = "marts.fct_sales_pipeline_health"
 
+# Timestamps are stored timezone-aware (UTC); the client works in New York time.
+# Keep in sync with the business_timezone var in dbt_project.yml.
+DISPLAY_TIMEZONE = "America/New_York"
+
 
 def fetch_pipeline() -> pd.DataFrame:
     """Load the whole mart (one row per opportunity) from Neon."""
@@ -28,6 +32,9 @@ def fetch_pipeline() -> pd.DataFrame:
         df = pd.DataFrame(cur.fetchall(), columns=columns)
     # numeric(18,2) arrives as Decimal; convert for charts and formatting.
     df["amount"] = pd.to_numeric(df["amount"])
+    # Show every timestamp in New York time (ET), not UTC.
+    for col in ["created_at", "latest_stage_changed_at", "latest_task_activity_at"]:
+        df[col] = pd.to_datetime(df[col], utc=True).dt.tz_convert(DISPLAY_TIMEZONE)
     return df
 
 

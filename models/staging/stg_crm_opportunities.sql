@@ -9,6 +9,6 @@ select
     trim(opportunity_name) as opportunity_name,
     trim(owner_id)         as owner_id,
     amount,
-    created_at,
+    {{ to_utc("created_at") }} as created_at,  -- CRM exports UTC -> timezone-aware
     is_test_record
 from source

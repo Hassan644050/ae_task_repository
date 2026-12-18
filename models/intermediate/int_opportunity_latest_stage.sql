@@ -34,6 +34,7 @@ select
         else 'unknown'
     end as pipeline_category,
 
-    {{ dbt.datediff("cast(stage_changed_at as date)", reporting_date(), "day") }} as days_in_current_stage
+    -- Days counted on the New York calendar (business_timezone).
+    {{ dbt.datediff(business_date("stage_changed_at"), reporting_date(), "day") }} as days_in_current_stage
 from ranked
 where stage_rank = 1

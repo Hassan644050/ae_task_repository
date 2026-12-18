@@ -20,7 +20,7 @@ seeds:
       - name: amount
         description: Opportunity amount. Can be null (OPP-010).
       - name: created_at
-        description: Timestamp the opportunity was created.
+        description: Timestamp the opportunity was created, in UTC (CRM export, no time zone marker).
       - name: is_test_record
         description: True when the opportunity is a test record and must be excluded from the pipeline.
 
@@ -45,11 +45,11 @@ seeds:
               config:
                 severity: warn
       - name: created_at
-        description: Timestamp the task was created.
+        description: Timestamp the task was created, in UTC.
       - name: due_date
         description: Task due date. Can be null.
       - name: completed_at
-        description: Timestamp the task was completed. Null when not completed.
+        description: Timestamp the task was completed, in UTC. Null when not completed.
 
   - name: src_opportunity_stage_history
     description: >
@@ -68,7 +68,7 @@ seeds:
       - name: stage_name
         description: Stage the opportunity moved into.
       - name: changed_at
-        description: Timestamp of the stage change.
+        description: Timestamp of the stage change, in UTC.
 
   - name: src_sales_people
     description: Raw sales people, one row per employee.

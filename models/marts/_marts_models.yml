@@ -58,7 +58,7 @@ models:
       - name: amount
         description: Opportunity amount. Null for OPP-010; amount metrics sum non-null values only.
       - name: created_at
-        description: Timestamp the opportunity was created.
+        description: Timestamp the opportunity was created (timezone-aware, UTC).
         data_tests:
           - not_null
       - name: created_date
@@ -66,7 +66,7 @@ models:
         dimension:
           type: time
         granularity: day
-        description: Date the opportunity was created. Default time dimension of the semantic model.
+        description: Date the opportunity was created on the New York calendar (business_timezone). Default time dimension of the semantic model.
         data_tests:
           - not_null
       - name: is_test_record
@@ -90,7 +90,7 @@ models:
       - name: latest_stage_changed_at
         description: Timestamp of the latest stage change.
       - name: days_in_current_stage
-        description: Whole days from the latest stage change date to the reporting date.
+        description: Whole days from the latest stage change date (New York calendar) to the reporting date.
       - name: task_count
         description: Number of tasks linked to the opportunity (0 when none).
         data_tests:
@@ -109,7 +109,7 @@ models:
           otherwise the latest task creation, regardless of status. Null when
           the opportunity has no tasks.
       - name: days_since_last_task_activity
-        description: Whole days from latest_task_activity_at to the reporting date.
+        description: Whole days from latest_task_activity_at (New York calendar) to the reporting date.
       - name: has_recent_follow_up
         dimension: categorical
         description: True when the latest task activity is within 14 days (inclusive) of the reporting date.
